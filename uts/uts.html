@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Input Data Mahasiswa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-white">
+
+    <div class="max-w-7xl mx-auto p-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- FORM -->
+        <div class="bg-white shadow-lg rounded-xl p-6">
+            <h2 class="text-2xl font-bold mb-4">Input Data</h2>
+
+            <form id="mahasiswaForm">
+
+                <label class="block font-semibold mb-1">Nama Lengkap</label>
+                <input id="namaLengkap" type="text" placeholder="Masukan nama"
+                       class="w-full p-2 border rounded mb-3"/>
+
+                <label class="block font-semibold mb-1">NIM</label>
+                <input id="NIM" type="text" placeholder="2411102441055"
+                       class="w-full p-2 border rounded mb-3"/>
+
+                <label class="block font-semibold mb-1">Semester</label>
+                <select id="semester" class="w-full p-2 border rounded mb-3">
+                    <option>1</option>
+                    <option>2</option>
+                    <option>3</option>
+                    <option>4</option>
+                    <option>5</option>
+                    <option>6</option>
+                    <option>7</option>
+                    <option>8</option>
+                </select>
+
+                <label class="block font-semibold mb-1">Program Studi</label>
+                <select id="programStudi" class="w-full p-2 border rounded mb-3">
+                    <option>--Pilih--</option>
+                    <option>Teknik Informatika</option>
+                    <option>Teknik Mesin</option>
+                    <option>Sistem Informasi</option>
+                </select>
+
+                <label class="block font-semibold mb-1">Email</label>
+                <input id="email" type="email" placeholder="email@example.com"
+                       class="w-full p-2 border rounded mb-5"/>
+
+                <button type="submit"
+                        class="w-full bg-black text-white font-semibold p-3 rounded-lg hover:opacity-80 transition">
+                    Kirim Data
+                </button>
+            </form>
+        </div>
+
+        <!-- TABLE SECTION -->
+        <div class="bg-white shadow-lg rounded-xl p-6">
+
+            <div class="mb-4 p-3 bg-black-50 border-l-4 border-black shadow rounded-lg">
+                <h3 class="font-bold mb-1 text-lg">Informasi Pengiriman</h3>
+                <p class="text-sm leading-relaxed">
+                    ✓ Data ditampilkan di Console<br>
+                    ✓ Data disimpan di array<br>
+                    ✓ Jumlah data di-update<br>
+                    ✓ Form akan kosong kembali
+                </p>
+            </div>
+
+            <h2 class="text-2xl font-bold mb-4">Table Mahasiswa</h2>
+
+            <table class="w-full text-left border">
+                <thead class="bg-gray-200">
+                    <tr>
+                        <th class="p-3">No</th>
+                        <th class="p-3">Nama</th>
+                        <th class="p-3">Semester</th>
+                        <th class="p-3">Program Studi</th>
+                    </tr>
+                </thead>
+                <tbody id="mahasiswaTable">
+                    <tr id="emptyRow">
+                        <td colspan="4" class="text-center p-5 text-gray-500">
+                            Belum ada data mahasiswa. Silakan isi form di sebelah kiri untuk menambahkan data.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        let mahasiswaData = [];
+
+        document.getElementById("mahasiswaForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            const mahasiswa = {
+                id: Date.now(),
+                namaLengkap: document.getElementById("namaLengkap").value,
+                nim: document.getElementById("NIM").value,
+                semester: document.getElementById("semester").value,
+                programStudi: document.getElementById("programStudi").value,
+                email: document.getElementById("email").value
+            };
+
+            mahasiswaData.push(mahasiswa);
+
+            console.log("Data Mahasiswa:", mahasiswaData);
+            console.table(mahasiswaData); // ✅ DITAMBAHKAN SESUAI PERMINTAAN ✅
+
+            renderTable();
+            this.reset();
+        });
+
+        function renderTable() {
+            const tableBody = document.getElementById("mahasiswaTable");
+            const emptyRow = document.getElementById("emptyRow");
+
+            if (mahasiswaData.length === 0) {
+                emptyRow.style.display = "table-row";
+                return;
+            }
+
+            emptyRow.style.display = "none";
+
+            tableBody.innerHTML = mahasiswaData.map((mhs, index) => `
+                <tr class="border-b hover:bg-gray-100">
+                    <td class="p-3">${index + 1}</td>
+                    <td class="p-3 font-semibold">${mhs.namaLengkap}</td>
+                    <td class="p-3">${mhs.semester}</td>
+                    <td class="p-3">${mhs.programStudi}</td>
+                </tr>
+            `).join("");
+        }
+    </script>
+
+</body>
+</html>
